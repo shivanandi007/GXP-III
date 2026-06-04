@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GXP | Grow Perform — Become the Hybrid Athlete</title>
+    <meta name="description" content="AI-powered fitness planning for students & working pros. Strong like Ronaldo. Lean like Virat. Built for YOUR budget, hostel & lifestyle.">
+    <meta property="og:title" content="GXP | Grow Perform — Become the Hybrid Athlete">
+    <meta property="og:description" content="Stop watching 50 YouTube videos. One plan. One answer. Zero confusion. Built for Indian students & working professionals.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .logo-text { font-family: 'Space Grotesk', sans-serif; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 16px 24px;
+            background: rgba(5,5,5,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.4rem; color: #ff6a3c; letter-spacing: -0.5px; }
+        .logo-badge { background: rgba(255,106,60,0.15); color: #ff6a3c; border: 1px solid rgba(255,106,60,0.3); padding: 4px 10px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .nav-cta { background: #ff6a3c; color: #050505; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+        .nav-cta:hover { background: #ff8a6c; transform: translateY(-2px); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; text-align: center; padding: 120px 20px 80px;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.4) 0%, #050505 100%),
+                        linear-gradient(135deg, #1a0a00 0%, #050505 50%, #0a1500 100%);
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255,106,60,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(255,140,0,0.08) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .orb {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4;
+            animation: float 8s ease-in-out infinite;
+        }
+        .orb-1 { width: 400px; height: 400px; background: #ff6a3c; top: -100px; right: -100px; animation-delay: 0s; }
+        .orb-2 { width: 300px; height: 300px; background: #ff8c00; bottom: -80px; left: -80px; animation-delay: -3s; }
+        @keyframes float { 0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-30px)} }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,106,60,0.12); border: 1px solid rgba(255,106,60,0.25); padding: 8px 18px; border-radius: 50px; font-size: 0.8rem; font-weight: 500; color: #ff8c6a; margin-bottom: 28px; }
+        .hero-badge .pulse { width: 8px; height: 8px; background: #ff6a3c; border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+        .hero h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.05; margin-bottom: 20px; letter-spacing: -1.5px; color: #fff; }
+        .hero h1 span { color: #ff6a3c; }
+        .hero-sub { font-size: clamp(1rem, 2vw, 1.25rem); color: #aaa; max-width: 600px; margin: 0 auto 32px; line-height: 1.6; font-weight: 400; }
+        .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: #ff6a3c; color: #050505; padding: 16px 40px; border-radius: 12px; font-size: 1.1rem; font-weight: 700; text-decoration: none; transition: all 0.3s; box-shadow: 0 8px 32px rgba(255,106,60,0.3); border: none; cursor: pointer; }
+        .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,106,60,0.45); background: #ff8a6c; }
+        .hero-cta .arrow { transition: transform 0.3s; }
+        .hero-cta:hover .arrow { transform: translateX(4px); }
+        .hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 48px; flex-wrap: wrap; }
+        .hero-stat { text-align: center; }
+        .hero-stat .num { font-family: 'Space Grotesk'; font-size: 1.6rem; font-weight: 700; color: #ff6a3c; }
+        .hero-stat .label { font-size: 0.75rem; color: #777; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+        /* Sections */
+        .section { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-label { display: inline-block; background: rgba(255,106,60,0.1); color: #ff8c6a; padding: 6px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; border: 1px solid rgba(255,106,60,0.2); }
+        .section h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; color: #fff; margin-bottom: 14px; letter-spacing: -0.5px; }
+        .section-sub { color: #999; font-size: 1.05rem; max-width: 560px; margin: 0 auto; line-height: 1.6; }
+
+        /* Dream */
+        .dream-section { text-align: center; }
+        .dream-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+        .dream-tag {
+            background: rgba(255,106,60,0.08); border: 1px solid rgba(255,106,60,0.2);
+            color: #ff8c6a; padding: 10px 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 600;
+            transition: all 0.3s; cursor: default;
+        }
+        .dream-tag:hover { background: rgba(255,106,60,0.2); transform: scale(1.05); box-shadow: 0 4px 20px rgba(255,106,60,0.2); border-color: rgba(255,106,60,0.4); }
+
+        /* Pain */
+        .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .pain-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px; padding: 28px 24px; position: relative; overflow: hidden;
+            transition: all 0.35s;
+        }
+        .pain-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, #ff6a3c, transparent); opacity: 0; transition: opacity 0.3s;
+        }
+        .pain-card:hover { transform: translateY(-6px); border-color: rgba(255,106,60,0.25); box-shadow: 0 12px 40px rgba(255,106,60,0.1); }
+        .pain-card:hover::before { opacity: 1; }
+        .pain-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+        .pain-card h4 { color: #fff; font-size: 1.1rem; margin-bottom: 8px; font-weight: 600; }
+        .pain-card p { color: #888; font-size: 0.9rem; line-height: 1.55; }
+
+        /* Solution */
+        .solution-box {
+            background: linear-gradient(135deg, rgba(255,106,60,0.08) 0%, rgba(255,140,0,0.05) 100%);
+            border: 1px solid rgba(255,106,60,0.2); border-radius: 20px; padding: 50px 36px;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .solution-box::after {
+            content: ''; position: absolute; bottom: -50px; right: -50px; width: 150px; height: 150px;
+            background: radial-gradient(circle, rgba(255,106,60,0.15), transparent 70%); pointer-events: none;
+        }
+        .solution-box h3 { color: #fff; font-size: 1.6rem; margin-bottom: 16px; font-weight: 700; }
+        .solution-box p { color: #bbb; font-size: 1.05rem; line-height: 1.7; max-width: 640px; margin: 0 auto; }
+
+        /* Features */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .feature-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 18px; padding: 36px 28px; transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .feature-card::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, #ff6a3c, #ff8c00); transform: scaleX(0); transition: transform 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-6px); border-color: rgba(255,106,60,0.2); box-shadow: 0 16px 48px rgba(255,106,60,0.1); }
+        .feature-card:hover::after { transform: scaleX(1); }
+        .feature-card .icon { font-size: 2.4rem; margin-bottom: 18px; display: block; }
+        .feature-card h3 { color: #fff; font-size: 1.25rem; margin-bottom: 10px; font-weight: 600; }
+        .feature-card p { color: #999; font-size: 0.92rem; line-height: 1.6; }
+
+        /* Reference Images */
+        .ref-section { max-width: 900px; }
+        .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .ref-card {
+            border-radius: 20px; overflow: hidden; position: relative; aspect-ratio: 4/3;
+            background: #111; border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s;
+        }
+        .ref-card:hover { transform: scale(1.02); border-color: rgba(255,106,60,0.3); box-shadow: 0 12px 40px rgba(255,106,60,0.15); }
+        .ref-img { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.5s; }
+        .ref-card:hover .ref-img { transform: scale(1.08); }
+        .ref-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; background: linear-gradient(to top, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.4) 40%, transparent 70%); }
+        .ref-tag { display: inline-block; background: linear-gradient(135deg, #ff6a3c, #ff8c00); color: #050505; padding: 5px 14px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; width: fit-content; margin-bottom: 10px; }
+        .ref-overlay h3 { color: #fff; font-size: 1.15rem; font-weight: 600; margin-bottom: 4px; }
+        .ref-overlay p { color: #aaa; font-size: 0.8rem; line-height: 1.4; }
+        .ref-ronaldo { grid-column: span 2; aspect-ratio: 16/9; }
+        .ref-male { grid-column: span 2; aspect-ratio: 21/9; max-width: 500px; margin: 0 auto; width: 100%; }
+        .ref-note { text-align: center; color: #555; font-size: 0.8rem; margin-top: 16px; font-style: italic; }
+
+        /* Transformation */
+        .trans-section {
+            position: relative; border-radius: 24px; overflow: hidden; padding: 80px 30px; text-align: center;
+            background: linear-gradient(to top, #050505 0%, transparent 60%),
+                       linear-gradient(to bottom, #050505 0%, transparent 60%),
+                       #111;
+        }
+        .trans-overlay { position: relative; z-index: 2; }
+        .trans-section h2 { font-size: 2.2rem; color: #fff; margin-bottom: 16px; }
+        .trans-section p { color: #ccc; font-size: 1.05rem; max-width: 520px; margin: 0 auto 28px; }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(255,106,60,0.15) 0%, rgba(255,140,0,0.1) 100%);
+            border: 1px solid rgba(255,106,60,0.2); border-radius: 20px; padding: 50px 30px; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .cta-banner::before {
+            content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+            width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,106,60,0.15), transparent 70%); pointer-events: none;
+        }
+        .cta-banner h2 { color: #fff; font-size: 1.9rem; margin-bottom: 12px; position: relative; z-index: 2; }
+        .cta-banner p { color: #bbb; font-size: 1rem; margin-bottom: 24px; position: relative; z-index: 2; }
+        .cta-banner .btn { display: inline-block; background: #fff; color: #050505; padding: 14px 36px; border-radius: 10px; font-weight: 700; text-decoration: none; transition: all 0.3s; position: relative; z-index: 2; }
+        .cta-banner .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,0.15); }
+
+        /* Form */
+        .form-section { max-width: 560px; }
+        .form-container {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px; padding: 40px 32px; position: relative; overflow: hidden;
+        }
+        .form-container::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, #ff6a3c, #ff8c00);
+        }
+        .form-container h2 { font-size: 1.6rem; color: #fff; margin-bottom: 8px; }
+        .form-container .form-sub { color: #888; font-size: 0.9rem; margin-bottom: 28px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 500; color: #bbb; margin-bottom: 6px; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 13px 16px; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff;
+            font-size: 0.95rem; font-family: 'Inter', sans-serif; transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #ff6a3c; box-shadow: 0 0 0 3px rgba(255,106,60,0.15); }
+        .form-group select option { background: #1a1a1a; color: #fff; }
+        .submit-btn {
+            width: 100%; padding: 16px; background: #ff6a3c; color: #050505;
+            border: none; border-radius: 12px; font-size: 1.05rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s; margin-top: 8px;
+        }
+        .submit-btn:hover { background: #ff8a6c; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,106,60,0.35); }
+        .form-note { text-align: center; font-size: 0.75rem; color: #555; margin-top: 16px; }
+        .success-msg { display: none; text-align: center; padding: 40px 20px; }
+        .success-msg .icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+        .success-msg h3 { color: #fff; font-size: 1.4rem; margin-bottom: 10px; }
+        .success-msg p { color: #888; font-size: 0.95rem; }
+
+        /* Footer */
+        footer { text-align: center; padding: 40px 20px; color: #555; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
+        footer a { color: #ff6a3c; text-decoration: none; }
+
+        /* Mobile */
+        @media (max-width: 640px) {
+            .hero-stats { gap: 24px; }
+            .ref-grid { grid-template-columns: 1fr; }
+            .ref-ronaldo { grid-column: span 1; aspect-ratio: 4/3; }
+            .ref-male { grid-column: span 1; aspect-ratio: 4/3; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .pain-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>GXP</span>
+            <span class="logo-badge">Grow Perform</span>
+        </div>
+        <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+    </nav>
+
+    <section class="hero">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><span class="pulse"></span>AI-Powered Fitness for Indian Students & Professionals</div>
+            <h1>Stop Dreaming.<br>Start <span>Becoming.</span></h1>
+            <p class="hero-sub">
+                Strong like Ronaldo. Lean like Virat. Built like a soldier.<br>
+                Whether you're a college student or working pro — finally get the hybrid physique you always wanted.
+                One plan. One answer. Zero confusion.
+            </p>
+            <a href="#waitlist" class="hero-cta">
+                Get Your Hybrid Plan <span class="arrow">→</span>
+            </a>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">₹0</div><div class="label">To Join</div></div>
+                <div class="hero-stat"><div class="num">1</div><div class="label">Plan</div></div>
+                <div class="hero-stat"><div class="num">100%</div><div class="label">Budget-First</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section dream-section">
+        <div class="section-label">The Dream</div>
+        <h2>You Always Wanted to Be <span style="color:#ff6a3c;">The Hybrid Athlete</span></h2>
+        <p class="section-sub">Not just "fit." Not just "strong." Strong + Lean + Athletic = Unstoppable.</p>
+        <div class="dream-tags">
+            <div class="dream-tag">🏆 Ronaldo Physique</div>
+            <div class="dream-tag">🔥 Virat Lean Body</div>
+            <div class="dream-tag">⚔️ Soldier Strength</div>
+            <div class="dream-tag">⚡ Athlete Performance</div>
+            <div class="dream-tag">💪 Male Aesthetic</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <div class="section-label">The Problem</div>
+            <h2>You Have Access to Everything.<br>But Still Can't Figure Out Anything.</h2>
+            <p class="section-sub">Whether you're a college student, working professional, or hostel guy — this is your reality.</p>
+        </div>
+        <div class="pain-grid">
+            <div class="pain-card">
+                <span class="pain-icon">📺</span>
+                <h4>100+ YouTube Videos</h4>
+                <p>Still don't know which workout to follow. Every "expert" says something different.</p>
+            </div>
+            <div class="pain-card">
+                <span class="pain-icon">🥗</span>
+                <h4>Diet Confusion</h4>
+                <p>No idea what to eat. Expensive plans don't fit your ₹3,000/month food budget.</p>
+            </div>
+            <div class="pain-card">
+                <span class="pain-icon">⏰</span>
+                <h4>No Time</h4>
+                <p>9-5 job or college lectures. Can't stick to any routine that demands 2 hours daily.</p>
+            </div>
+            <div class="pain-card">
+                <span class="pain-icon">💸</span>
+                <h4>Budget Problem</h4>
+                <p>Chicken ₹400/day? Supplements ₹5,000/month? Can't afford "ideal" fitness.</p>
+            </div>
+            <div class="pain-card">
+                <span class="pain-icon">🏠</span>
+                <h4>Hostel / PG Life</h4>
+                <p>No kitchen. Mess food. No fridge. No protein shakes. Just rice, dal, and hope.</p>
+            </div>
+            <div class="pain-card">
+                <span class="pain-icon">❌</span>
+                <h4>No Progress</h4>
+                <p>Following random plans. Scale doesn't move. Shoulders still narrow. Arms still thin.</p>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top: 40px; font-size: 1.1rem; color: #999;">
+            <strong style="color:#fff;">The Result?</strong> You do nothing. You watch more videos. You feel guilty. Another month wasted.
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="solution-box">
+            <h3>That's Where <span style="color:#ff6a3c;">GXP</span> Comes In.</h3>
+            <p>
+                <strong style="color:#fff;">Stop Searching. Start Training.</strong><br><br>
+                We don't give you generic advice. We build YOUR Hybrid Athlete Plan — based on your body, your budget, your hostel life, and your schedule.
+                Whether you want to look like Ronaldo, move like a soldier, or get that athletic footballer physique — GXP gives you the exact plan.
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <div class="section-label">What You Get</div>
+            <h2>One Plan. Three Pillars. Real Results.</h2>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="icon">🏋️</span>
+                <h3>Hybrid Athlete Training</h3>
+                <p>Build strength. Get lean. Move like an athlete. 3-5 day plans built around your weak muscle groups — shoulders, back, chest prioritized.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🍛</span>
+                <h3>Budget-First Diet</h3>
+                <p>Eggs, soya chunks, dal, rice, peanuts — the real food you can actually afford. No ₹5,000 protein shakes. No fancy groceries.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">📊</span>
+                <h3>Weekly Tracking & Support</h3>
+                <p>Check-ins every week. Weight updates. Accountability reminders. Missed check-ins = notifications. We keep you in the game.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section ref-section">
+        <div class="section-header">
+            <div class="section-label">The Goal</div>
+            <h2>Reference Aesthetics</h2>
+            <p class="section-sub">This is what GXP builds towards. Your custom plan, adapted to YOUR body type.</p>
+        </div>
+        <div class="ref-grid">
+            <div class="ref-card ref-ronaldo">
+                <div class="ref-img" style="background: linear-gradient(to top, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.3) 40%, transparent 70%), url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&q=80') center/cover;"></div>
+                <div class="ref-overlay">
+                    <span class="ref-tag">⚽ Ronaldo — The Athlete</span>
+                    <h3>Peak Athletic Performance</h3>
+                    <p>Explosive power. Functional strength. The complete hybrid physique.</p>
+                </div>
+            </div>
+            <div class="ref-card">
+                <div class="ref-img" style="background: linear-gradient(to top, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.3) 40%, transparent 70%), url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=80') center/cover;"></div>
+                <div class="ref-overlay">
+                    <span class="ref-tag">💪 Male Aesthetic</span>
+                    <h3>Strong. Lean. Defined.</h3>
+                    <p>The V-taper physique. Broad shoulders. Visible abs. Real muscle.</p>
+                </div>
+            </div>
+            <div class="ref-card">
+                <div class="ref-img" style="background: linear-gradient(to top, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.3) 40%, transparent 70%), url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80') center/cover;"></div>
+                <div class="ref-overlay">
+                    <span class="ref-tag">🔥 Virat Aesthetic</span>
+                    <h3>Lean &amp; Ripped</h3>
+                    <p>Low body fat. Athletic movement. Sharp definition without bulk.</p>
+                </div>
+            </div>
+            <div class="ref-card ref-male">
+                <div class="ref-img" style="background: linear-gradient(to top, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.3) 40%, transparent 70%), url('https://images.unsplash.com/photo-1597452485669-2c7bb5f6f4f7?w=700&q=80') center/cover;"></div>
+                <div class="ref-overlay">
+                    <span class="ref-tag">🏋️ Pull-Up Power</span>
+                    <h3>Functional Strength</h3>
+                    <p>Real gym work. Real strength. The kind of power that builds real muscle.</p>
+                </div>
+            </div>
+        </div>
+        <p class="ref-note">Images for inspiration. GXP builds YOUR plan based on YOUR body type and goals.</p>
+    </section>
+
+    <section class="section">
+        <div class="trans-section">
+            <div class="trans-overlay">
+                <h2>The Athlete in You Is Waiting to Wake Up</h2>
+                <p>Every day you delay is another day your body stays the same. The plan is ready. The only thing missing is you.</p>
+                <a href="#waitlist" style="display:inline-block; background:#ff6a3c; color:#050505; padding:14px 36px; border-radius:10px; font-weight:700; text-decoration:none; transition:all 0.3s; margin-top:10px;">Start Your Transformation →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="cta-banner">
+            <h2>Your Dream Body Is Not a Fantasy</h2>
+            <p>Ronaldo's strength. Virat's leanness. A soldier's discipline. A footballer's athleticism.<br>Stop waiting for "perfect timing." Your budget isn't changing. Your hostel isn't changing. But your body CAN.</p>
+            <a href="#waitlist" class="btn">Claim Your Plan →</a>
+        </div>
+    </section>
+
+    <section class="section form-section" id="waitlist">
+        <div class="form-container">
+            <div id="form-content">
+                <div style="text-align:center; margin-bottom:24px;">
+                    <div class="section-label">Early Access</div>
+                    <h2 style="margin-top:8px;">Join the GXP Waitlist</h2>
+                    <p class="form-sub">Get your Hybrid Athlete Plan — built for YOUR body, budget &amp; lifestyle.</p>
+                </div>
+                <form id="waitlistForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdnB151MHd6kuPe9ab0E1TusGlM5kRBwTh_lKEL3r7fm9zB4g/formResponse" method="POST" target="hidden_iframe">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="entry.2090332874" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="entry.361030057" placeholder="you@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp Number</label>
+                        <input type="tel" name="entry.1655498105" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="entry.1820212710" placeholder="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Weight (kg)</label>
+                        <input type="number" name="entry.1635480370" placeholder="65" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fitness Goal</label>
+                        <select name="entry.1077502170" required>
+                            <option value="">Select your goal...</option>
+                            <option value="Hybrid Athlete (Male — Strong + Lean)">🏆 Hybrid Athlete (Male — Strong + Lean)</option>
+                            <option value="Build Muscle (Male)">💪 Build Muscle (Male)</option>
+                            <option value="Lose Fat">🔥 Lose Fat</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Living Situation</label>
+                        <select name="entry.1128062228" required>
+                            <option value="">Where do you live?</option>
+                            <option value="Hostel">🏠 Hostel</option>
+                            <option value="PG / Rental Room">🏠 PG / Rental Room</option>
+                            <option value="At Home">🏡 At Home</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Monthly Food Budget</label>
+                        <select name="entry.1103420175" required>
+                            <option value="">What's your monthly food budget?</option>
+                            <option value="₹500 - ₹1,000">₹500 - ₹1,000</option>
+                            <option value="₹1,000 - ₹2,000">₹1,000 - ₹2,000</option>
+                            <option value="₹2,000 - ₹3,000">₹2,000 - ₹3,000</option>
+                            <option value="₹3,000 - ₹4,000">₹3,000 - ₹4,000</option>
+                            <option value="₹5,000+">₹5,000+</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Join Waitlist — It's Free</button>
+                    <p class="form-note">🔒 Your data is safe. We hate spam too. Unsubscribe anytime.</p>
+                </form>
+            </div>
+            <div class="success-msg" id="successMsg">
+                <span class="icon">🎉</span>
+                <h3>You're In!</h3>
+                <p>Welcome to GXP. Check your email for confirmation.<br>We'll reach out soon with your plan.</p>
+            </div>
+        </div>
+    </section>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <footer>
+        <p><strong style="color:#ff6a3c; font-family:'Space Grotesk'; font-size:1.2rem;">GXP</strong> <span style="color:#555;">|</span> Grow Perform</p>
+        <p style="margin-top:6px;">Built for students. Designed for reality. Powered by AI.</p>
+        <p style="margin-top:12px; font-size:0.75rem;">© 2025 GXP. All rights reserved. <a href="#">Privacy</a> · <a href="#">Terms</a></p>
+    </footer>
+
+    <script>
+        document.getElementById('waitlistForm').addEventListener('submit', function() {
+            setTimeout(function() {
+                document.getElementById('form-content').style.display = 'none';
+                document.getElementById('successMsg').style.display = 'block';
+            }, 800);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a064ece75de1f647',t:'MTc4MDU1NTAwOQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
